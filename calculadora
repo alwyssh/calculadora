@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e4572, #589EFF);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calculadora {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 20px;
+  width: 320px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.display {
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  font-size: 1.3rem;
+  text-align: right;
+  min-height: 65px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  padding: 18px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.operador { background: rgba(255,140,0,0.8); }
+.igual { grid-column: span 2; background: #ff4d6d; }
+.limpar { background: rgba(255,0,0,0.8); }
+
+.calculando {
+  animation: piscar 0.8s infinite;
+}
+
+@keyframes piscar {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+  <div id="display" class="display">0</div>
+
+  <div class="botoes">
+    <button class="limpar" onclick="limpar()">C</button>
+    <button onclick="digitar('(')">(</button>
+    <button onclick="digitar(')')">)</button>
+    <button class="operador" onclick="digitar('/')">÷</button>
+
+    <button onclick="digitar('7')">7</button>
+    <button onclick="digitar('8')">8</button>
+    <button onclick="digitar('9')">9</button>
+    <button class="operador" onclick="digitar('*')">×</button>
+
+    <button onclick="digitar('4')">4</button>
+    <button onclick="digitar('5')">5</button>
+    <button onclick="digitar('6')">6</button>
+    <button class="operador" onclick="digitar('-')">−</button>
+
+    <button onclick="digitar('1')">1</button>
+    <button onclick="digitar('2')">2</button>
+    <button onclick="digitar('3')">3</button>
+    <button class="operador" onclick="digitar('+')">+</button>
+
+    <button onclick="digitar('0')">0</button>
+    <button onclick="digitar('.')">.</button>
+    <button class="igual" onclick="calcular()">=</button>
+  </div>
+</div>
+
+<audio id="erroSom">
+  <source src="https://www.soundjay.com/button/sounds/beep-10.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let display = document.getElementById("display");
+let erroSom = document.getElementById("erroSom");
+
+const mensagensErro = [
+  "❌ Erro! Alguém já usou esse cálculo.",
+  "⚠️ Cálculo indisponível.",
+  "🚫 Resultado já registrado.",
+  "Esse cálculo já existe.",
+  "saBOR cálculo."
+];
+
+let emErro = false;
+
+function digitar(valor) {
+  if (emErro) {
+    display.innerText = "";
+    emErro = false;
+  }
+
+  if (display.innerText === "0") {
+    display.innerText = valor;
+  } else {
+    display.innerText += valor;
+  }
+}
+
+function limpar() {
+  emErro = false;
+  display.classList.remove("calculando");
+  display.innerText = "0";
+}
+
+function calcular() {
+  display.classList.add("calculando");
+  display.innerText = "Calculando...";
+
+  setTimeout(() => {
+    display.classList.remove("calculando");
+
+    const msg = mensagensErro[Math.floor(Math.random() * mensagensErro.length)];
+    display.innerText = msg;
+
+    erroSom.currentTime = 0;
+    erroSom.play();
+
+    emErro = true;
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
